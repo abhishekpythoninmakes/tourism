@@ -1,0 +1,519 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ package.name }} - {{ site_settings.hero_title|default:"Tour Management" }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Enhanced timeline styling with better image boxes */
+    .timeline-item {
+        position: relative;
+        padding-left: 3rem;
+        margin-bottom: 3rem;
+    }
+    
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: -3rem;
+        width: 3px;
+        background: linear-gradient(to bottom, #FFD700, #FFC107);
+        border-radius: 2px;
+    }
+    
+    .timeline-item:last-child::before {
+        bottom: 0;
+    }
+    
+    .timeline-dot {
+        position: absolute;
+        left: -10px;
+        top: 8px;
+        width: 20px;
+        height: 20px;
+        background: linear-gradient(135deg, #FFD700, #FFC107);
+        border-radius: 50%;
+        border: 4px solid #1a1a2e;
+        box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3);
+    }
+    
+    /* Timeline image boxes styling */
+    .timeline-image-box {
+        width: 80px;
+        height: 60px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 2px solid rgba(255, 215, 0, 0.3);
+        transition: all 0.3s ease;
+    }
+    
+    .timeline-image-box:hover {
+        border-color: #FFD700;
+        transform: scale(1.05);
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+    }
+    
+    /* Enhanced carousel styling */
+    .package-carousel {
+        position: relative;
+        border-radius: 1rem;
+        overflow: hidden;
+        height: 350px; /* Reduced from 500px */
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+    }
+    
+    .carousel-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.8s ease-in-out;
+    }
+    
+    .carousel-slide.active {
+        opacity: 1;
+    }
+    
+    .carousel-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+    
+    .carousel-slide:hover img {
+        transform: scale(1.02);
+    }
+    
+    .carousel-controls {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        z-index: 10;
+    }
+    
+    .carousel-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .carousel-dot.active {
+        background: #FFD700;
+        transform: scale(1.2);
+    }
+    
+    .carousel-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.5);
+        color: white;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 10;
+    }
+    
+    .carousel-nav:hover {
+        background: rgba(255, 215, 0, 0.8);
+        color: black;
+    }
+    
+    .carousel-nav.prev {
+        left: 20px;
+    }
+    
+    .carousel-nav.next {
+        right: 20px;
+    }
+    
+    /* Fixed layout to prevent overlapping */
+    .package-container {
+        max-width: 7xl;
+        margin: 0 auto;
+        padding: 0 1rem;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+    
+    @media (max-width: 768px) {
+        .feature-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .package-carousel {
+            height: 250px; /* Reduced from 300px */
+        }
+        
+        .timeline-item {
+            padding-left: 2rem;
+        }
+        
+        .timeline-image-box {
+            width: 60px;
+            height: 45px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Fixed container structure to prevent overlapping -->
+<section class="relative py-20 px-4 sm:px-6 lg:px-8 min-h-screen">
+    <div class="package-container">
+        <!-- Breadcrumb -->
+        <nav class="flex mb-8 fade-in" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center">
+                    <a href="{% url 'tour_app:index' %}" class="text-gray-400 hover:text-yellow-400 transition-colors">
+                        Home
+                    </a>
+                </li>
+                <li>
+                    <div class="flex items-center">
+                        <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span class="text-gray-500 ml-1 md:ml-2">{{ package.name }}</span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+
+        <!-- Package Header -->
+        <div class="glass-morphism rounded-2xl p-8 mb-8 fade-in">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
+                <div class="mb-4 lg:mb-0">
+                    <h1 class="text-3xl md:text-4xl font-bold heading-font text-white mb-2">
+                        {{ package.name }}
+                    </h1>
+                    <div class="flex flex-wrap items-center gap-4 text-gray-400">
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" clip-rule="evenodd"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            {% for destination in package.destinations.all %}
+                                {{ destination.name }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            {{ package.total_days }} Days
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-5 h-5 text-yellow-400 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            {{ package.rating }} Rating
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="text-center sm:text-right">
+                        <div class="text-3xl font-bold text-yellow-400">₹{{ package.get_price_range }}</div>
+                        <div class="text-gray-400">per person</div>
+                    </div>
+                    <a href="{% url 'tour_app:whatsapp_redirect' package.id %}" 
+                       class="royal-btn px-8 py-3 rounded-lg font-semibold text-center whitespace-nowrap">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Image Carousel -->
+        {% if package.image_1 or package.image_2 or package.image_3 %}
+        <div class="package-carousel mb-8 fade-in">
+            {% if package.image_1 %}
+            <div class="carousel-slide active">
+                <img src="{{ package.image_1.url }}" alt="{{ package.name }}" loading="lazy">
+            </div>
+            {% endif %}
+            {% if package.image_2 %}
+            <div class="carousel-slide">
+                <img src="{{ package.image_2.url }}" alt="{{ package.name }}" loading="lazy">
+            </div>
+            {% endif %}
+            {% if package.image_3 %}
+            <div class="carousel-slide">
+                <img src="{{ package.image_3.url }}" alt="{{ package.name }}" loading="lazy">
+            </div>
+            {% endif %}
+            
+            <!-- Navigation buttons -->
+            <button class="carousel-nav prev" onclick="changeSlide(-1)">‹</button>
+            <button class="carousel-nav next" onclick="changeSlide(1)">›</button>
+            
+            <!-- Dots indicator -->
+            <div class="carousel-controls">
+                {% if package.image_1 %}<div class="carousel-dot active" onclick="currentSlide(1)"></div>{% endif %}
+                {% if package.image_2 %}<div class="carousel-dot" onclick="currentSlide(2)"></div>{% endif %}
+                {% if package.image_3 %}<div class="carousel-dot" onclick="currentSlide(3)"></div>{% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Package Details Grid -->
+        <div class="feature-grid">
+            <!-- Package Highlights -->
+            <div class="glass-morphism rounded-2xl p-6 fade-in">
+                <h3 class="text-xl font-bold heading-font text-yellow-400 mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    Package Highlights
+                </h3>
+                <div class="text-gray-300 whitespace-pre-line">
+                    {{ package.highlights|default:"Experience the best of what this destination has to offer with our carefully curated activities and attractions." }}
+                </div>
+            </div>
+
+            <!-- Pricing Details -->
+            <div class="glass-morphism rounded-2xl p-6 fade-in border border-yellow-400/20">
+                <h3 class="text-xl font-bold heading-font text-yellow-400 mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                    </svg>
+                    Pricing Details
+                </h3>
+                <div class="space-y-3">
+                    {% if package.adult_price %}
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-300">Adult Price:</span>
+                        <span class="font-semibold text-yellow-400">₹{{ package.adult_price }}</span>
+                    </div>
+                    {% endif %}
+                    {% if package.child_price %}
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-300">Child Price:</span>
+                        <span class="font-semibold text-yellow-400">₹{{ package.child_price }}</span>
+                    </div>
+                    {% endif %}
+                    {% if package.infant_price %}
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-300">Infant Price:</span>
+                        <span class="font-semibold text-yellow-400">₹{{ package.infant_price }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Transportation -->
+            {% if package.transportation %}
+            <div class="glass-morphism rounded-2xl p-6 fade-in">
+                <h3 class="text-xl font-bold heading-font text-yellow-400 mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path>
+                    </svg>
+                    Transportation
+                </h3>
+                <div class="text-gray-300 whitespace-pre-line">{{ package.transportation }}</div>
+            </div>
+            {% endif %}
+
+            <!-- Inclusions -->
+            {% if package.inclusions %}
+            <div class="glass-morphism rounded-2xl p-6 fade-in">
+                <h3 class="text-xl font-bold heading-font text-green-400 mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    What's Included
+                </h3>
+                <div class="text-gray-300 whitespace-pre-line">{{ package.inclusions }}</div>
+            </div>
+            {% endif %}
+
+            <!-- Exclusions -->
+            {% if package.exclusions %}
+            <div class="glass-morphism rounded-2xl p-6 fade-in">
+                <h3 class="text-xl font-bold heading-font text-red-400 mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    What's Not Included
+                </h3>
+                <div class="text-gray-300 whitespace-pre-line">{{ package.exclusions }}</div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Enhanced Package Timeline with small image boxes -->
+        {% if timeline %}
+        <div class="glass-morphism rounded-2xl p-8 mb-8 fade-in">
+            <h2 class="text-2xl md:text-3xl font-bold heading-font text-yellow-400 mb-8 text-center">
+                Tour Timeline
+            </h2>
+            <div class="max-w-4xl mx-auto">
+                {% for item in timeline %}
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-morphism rounded-xl p-6 ml-4">
+                        <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
+                            <div class="mb-4 md:mb-0 flex-1">
+                                {% if item.starting_location %}
+                                <h3 class="text-xl font-bold text-white mb-2">
+                                    {{ item.starting_location }}
+                                    {% if item.destination %}
+                                        <span class="text-yellow-400"> → {{ item.destination }}</span>
+                                    {% endif %}
+                                </h3>
+                                {% endif %}
+                                {% if item.total_days %}
+                                <div class="flex items-center text-gray-400 mb-2">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    {{ item.total_days }} Day{{ item.total_days|pluralize }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            <!-- Updated to display all three timeline images (image_1, image_2, image_3) in small boxes -->
+                            {% if item.image_1 or item.image_2 or item.image_3 %}
+                            <div class="flex gap-2 ml-4">
+                                {% if item.image_1 %}
+                                <div class="timeline-image-box">
+                                    <img src="{{ item.image_1.url }}" alt="Timeline location 1" class="w-full h-full object-cover" 
+                                         onerror="this.style.display='none';">
+                                </div>
+                                {% endif %}
+                                {% if item.image_2 %}
+                                <div class="timeline-image-box">
+                                    <img src="{{ item.image_2.url }}" alt="Timeline location 2" class="w-full h-full object-cover" 
+                                         onerror="this.style.display='none';">
+                                </div>
+                                {% endif %}
+                                {% if item.image_3 %}
+                                <div class="timeline-image-box">
+                                    <img src="{{ item.image_3.url }}" alt="Timeline location 3" class="w-full h-full object-cover" 
+                                         onerror="this.style.display='none';">
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        {% if item.activities %}
+                        <div class="mb-4">
+                            <h4 class="text-lg font-semibold text-yellow-400 mb-2">Activities:</h4>
+                            <div class="text-gray-300 whitespace-pre-line">{{ item.activities }}</div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if item.next_location %}
+                        <div class="text-sm text-gray-400 flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                            Next: {{ item.next_location }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Call to Action -->
+        <div class="glass-morphism rounded-2xl p-8 text-center fade-in">
+            <h2 class="text-2xl md:text-3xl font-bold heading-font mb-4">
+                Ready to Book This <span class="text-yellow-400">Adventure?</span>
+            </h2>
+            <p class="text-gray-400 mb-6 max-w-2xl mx-auto">
+                Contact us now to secure your spot and start planning your unforgettable journey. Our travel experts are ready to assist you with all the details.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'tour_app:whatsapp_redirect' package.id %}" 
+                   class="royal-btn px-8 py-4 rounded-lg font-semibold text-lg">
+                    Book via WhatsApp
+                </a>
+                <a href="{% url 'tour_app:index' %}" 
+                   class="bg-gray-800 hover:bg-gray-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors">
+                    View More Packages
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Fixed JavaScript syntax and added carousel functionality -->
+<script>
+let currentSlideIndex = 0;
+const slides = document.querySelectorAll('.carousel-slide');
+const dots = document.querySelectorAll('.carousel-dot');
+
+function showSlide(index) {
+    slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+    });
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+    });
+}
+
+function changeSlide(direction) {
+    currentSlideIndex += direction;
+    if (currentSlideIndex >= slides.length) currentSlideIndex = 0;
+    if (currentSlideIndex < 0) currentSlideIndex = slides.length - 1;
+    showSlide(currentSlideIndex);
+}
+
+function currentSlide(index) {
+    currentSlideIndex = index - 1;
+    showSlide(currentSlideIndex);
+}
+
+// Auto-play carousel
+if (slides.length > 1) {
+    setInterval(() => {
+        changeSlide(1);
+    }, 5000);
+}
+
+// Timeline scroll animation
+document.addEventListener('DOMContentLoaded', function() {
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateX(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    timelineItems.forEach(item => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(-20px)';
+        item.style.transition = 'all 0.6s ease';
+        observer.observe(item);
+    });
+});
+</script>
+{% endblock %}

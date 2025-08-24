@@ -1,0 +1,697 @@
+/* Custom Tour Management Admin Styles - Professional Theme */
+
+/* Completely overhauled admin styling with clean, professional colors */
+/* Admin Header Customization */
+#header {
+  background: #374151;
+  border-bottom: 2px solid #4b5563;
+}
+
+#header h1 {
+  color: white;
+  font-weight: 600;
+}
+
+#header h1 a:link,
+#header h1 a:visited {
+  color: white;
+}
+
+/* Sidebar Customization */
+.main-sidebar {
+  background: #374151 !important;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+  background-color: #4b5563 !important;
+  color: white !important;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover {
+  background-color: #6b7280 !important;
+  color: white !important;
+}
+
+/* Professional table styling with excellent contrast */
+/* Clean Table Styling - Maximum Readability */
+.table,
+#changelist-table,
+.results table {
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Table Headers - Dark with White Text - Enhanced Specificity and Alignment */
+.table thead th,
+#changelist-table thead th,
+.results table thead th,
+.table thead th a,
+#changelist-table thead th a,
+.results table thead th a,
+.table thead th span,
+#changelist-table thead th span,
+.results table thead th span {
+  background-color: #374151 !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 600;
+  padding: 16px 12px;
+  text-shadow: none !important;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  text-align: center;
+  vertical-align: middle;
+  min-width: 80px;
+}
+
+/* Specific column width adjustments for better alignment */
+.table thead th:nth-child(1),
+#changelist-table thead th:nth-child(1) {
+  width: 40px; /* Checkbox column */
+  text-align: center;
+}
+
+.table thead th:nth-child(2),
+#changelist-table thead th:nth-child(2) {
+  width: 200px; /* Name column */
+  text-align: left;
+}
+
+.table thead th:nth-child(3),
+#changelist-table thead th:nth-child(3) {
+  width: 80px; /* Total Days */
+  text-align: center;
+}
+
+.table thead th:nth-child(4),
+#changelist-table thead th:nth-child(4) {
+  width: 120px; /* Price Range */
+  text-align: center;
+}
+
+.table thead th:nth-child(5),
+#changelist-table thead th:nth-child(5) {
+  width: 100px; /* Rating dropdown */
+  text-align: center;
+}
+
+.table thead th:nth-child(6),
+#changelist-table thead th:nth-child(6) {
+  width: 100px; /* Rating stars */
+  text-align: center;
+}
+
+.table thead th:nth-child(7),
+#changelist-table thead th:nth-child(7) {
+  width: 80px; /* Is Featured */
+  text-align: center;
+}
+
+.table thead th:nth-child(8),
+#changelist-table thead th:nth-child(8) {
+  width: 80px; /* Is Active */
+  text-align: center;
+}
+
+.table thead th:nth-child(9),
+#changelist-table thead th:nth-child(9) {
+  width: 120px; /* Image Preview */
+  text-align: center;
+}
+
+.table thead th:nth-child(10),
+#changelist-table thead th:nth-child(10) {
+  width: 150px; /* Destinations */
+  text-align: center;
+}
+
+.table thead th:nth-child(11),
+#changelist-table thead th:nth-child(11) {
+  width: 140px; /* Created At */
+  text-align: center;
+}
+
+/* Corresponding body cell alignment */
+.table tbody td,
+#changelist-table tbody td,
+.results table tbody td {
+  color: #1f2937 !important;
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  padding: 14px 12px;
+  font-size: 14px;
+  vertical-align: middle;
+  text-align: center;
+}
+
+/* Left align name column in body */
+.table tbody td:nth-child(2),
+#changelist-table tbody td:nth-child(2) {
+  text-align: left;
+  font-weight: 500;
+}
+
+/* Ensure proper text wrapping and overflow handling */
+.table thead th,
+#changelist-table thead th {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+}
+
+/* Fix sortable indicators positioning */
+.table thead th.sortable a,
+#changelist-table thead th.sortable a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  position: relative;
+  padding-right: 20px;
+}
+
+.table thead th.sortable a:after,
+#changelist-table thead th.sortable a:after {
+  content: "↕";
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffffff !important;
+  font-size: 12px;
+}
+
+/* Table Body - Clean White Background with Dark Text */
+.table tbody td,
+#changelist-table tbody td,
+.results table tbody td {
+  color: #1f2937 !important;
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  padding: 14px 12px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+/* Alternating Row Colors */
+.table tbody tr:nth-child(even) td,
+#changelist-table tbody tr:nth-child(even) td,
+.results table tbody tr:nth-child(even) td {
+  background-color: #f9fafb !important;
+}
+
+/* Hover Effects */
+.table tbody tr:hover td,
+#changelist-table tbody tr:hover td,
+.results table tbody tr:hover td {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+}
+
+/* Links in Tables */
+.table tbody td a,
+#changelist-table tbody td a,
+.results table tbody td a {
+  color: #2563eb !important;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.table tbody td a:hover,
+#changelist-table tbody td a:hover,
+.results table tbody td a:hover {
+  color: #1d4ed8 !important;
+  text-decoration: underline;
+}
+
+/* Professional form and button styling */
+/* Form Controls */
+.form-control,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  transition: border-color 0.2s ease;
+  color: #1f2937 !important;
+  background-color: #ffffff !important;
+  padding: 10px 12px;
+}
+
+.form-control:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  outline: none;
+}
+
+/* Professional Button Styling */
+.btn-primary {
+  background-color: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  color: white;
+  font-weight: 500;
+  padding: 10px 16px;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
+}
+
+.btn-success {
+  background-color: #059669;
+  border: 1px solid #059669;
+  border-radius: 6px;
+  color: white;
+  font-weight: 500;
+}
+
+.btn-success:hover {
+  background-color: #047857;
+  border-color: #047857;
+}
+
+.btn-warning {
+  background-color: #d97706;
+  border: 1px solid #d97706;
+  border-radius: 6px;
+  color: white;
+  font-weight: 500;
+}
+
+.btn-warning:hover {
+  background-color: #b45309;
+  border-color: #b45309;
+}
+
+.btn-danger {
+  background-color: #dc2626;
+  border: 1px solid #dc2626;
+  border-radius: 6px;
+  color: white;
+  font-weight: 500;
+}
+
+.btn-danger:hover {
+  background-color: #b91c1c;
+  border-color: #b91c1c;
+}
+
+/* Clean card and content styling */
+/* Card Styling */
+.card {
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  background-color: white;
+}
+
+.card-header {
+  background-color: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  border-radius: 8px 8px 0 0 !important;
+  font-weight: 600;
+  color: #374151;
+  padding: 16px 20px;
+}
+
+/* Content Area */
+.content-wrapper {
+  background-color: #f9fafb;
+}
+
+.content-header h1 {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* Status badges with better contrast */
+/* Status and Priority Badges */
+.status-new {
+  background-color: #dc2626;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-in-progress {
+  background-color: #d97706;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-responded {
+  background-color: #059669;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-closed {
+  background-color: #6b7280;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Enhanced action and filter styling */
+/* Action Dropdown and Filters */
+.actions select,
+.actions input,
+#changelist-filter select {
+  color: #1f2937 !important;
+  background-color: #ffffff !important;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+/* Filter Sidebar */
+#changelist-filter {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+#changelist-filter h3 {
+  color: #374151;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+#changelist-filter li a {
+  color: #4b5563;
+  text-decoration: none;
+  padding: 4px 0;
+  display: block;
+}
+
+#changelist-filter li a:hover {
+  color: #2563eb;
+}
+
+/* Image Preview Styling */
+.image-preview {
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+  max-width: 120px;
+  height: auto;
+  border: 2px solid #e5e7eb;
+}
+
+.image-preview:hover {
+  transform: scale(1.05);
+  border-color: #2563eb;
+}
+
+/* Professional message and alert styling */
+/* Alert Messages */
+.alert-success {
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  color: #065f46;
+  padding: 12px 16px;
+}
+
+.alert-danger {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: #991b1b;
+  padding: 12px 16px;
+}
+
+.alert-info {
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  color: #1e40af;
+  padding: 12px 16px;
+}
+
+/* Hide duplicate search functionality - more specific targeting */
+.navbar-nav .nav-item .nav-link[href*="search"]:not(:first-of-type) {
+  display: none !important;
+}
+
+/* Hide extra search forms in top navigation */
+.navbar-nav .nav-item:has(.form-control) ~ .nav-item:has(.form-control) {
+  display: none !important;
+}
+
+/* Alternative approach - hide search items after the first one */
+.navbar-nav .nav-item:nth-child(n + 10) {
+  display: none !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .table thead th,
+  #changelist-table thead th,
+  .results table thead th {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .table tbody td,
+  #changelist-table tbody td,
+  .results table tbody td {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+}
+
+/* Loading Animation */
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f4f6;
+  border-top: 3px solid #2563eb;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Professional Dashboard Card Styling */
+/* Dashboard Cards - Clean Professional Design */
+.info-box,
+.small-box,
+.card-dashboard,
+.dashboard-card {
+  background-color: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.2s ease !important;
+  margin-bottom: 20px !important;
+}
+
+.info-box:hover,
+.small-box:hover,
+.card-dashboard:hover,
+.dashboard-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  border-color: #2563eb !important;
+}
+
+/* Dashboard Card Content */
+.info-box .info-box-content,
+.small-box .inner,
+.card-dashboard .card-body,
+.dashboard-card .card-body {
+  color: #1f2937 !important;
+  padding: 20px !important;
+}
+
+/* Dashboard Card Headers/Titles */
+.info-box .info-box-content h3,
+.info-box .info-box-content h4,
+.small-box .inner h3,
+.small-box .inner h4,
+.card-dashboard .card-title,
+.dashboard-card .card-title {
+  color: #374151 !important;
+  font-weight: 600 !important;
+  margin-bottom: 8px !important;
+}
+
+/* Dashboard Card Text/Links */
+.info-box .info-box-content p,
+.info-box .info-box-content a,
+.small-box .inner p,
+.small-box .inner a,
+.card-dashboard a,
+.dashboard-card a {
+  color: #2563eb !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+}
+
+.info-box .info-box-content a:hover,
+.small-box .inner a:hover,
+.card-dashboard a:hover,
+.dashboard-card a:hover {
+  color: #1d4ed8 !important;
+  text-decoration: underline !important;
+}
+
+/* Dashboard Card Icons */
+.info-box .info-box-icon,
+.small-box .icon {
+  background-color: #f3f4f6 !important;
+  color: #374151 !important;
+  border-radius: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Dashboard Card Numbers/Stats */
+.info-box .info-box-number,
+.small-box .inner h3 {
+  color: #059669 !important;
+  font-weight: 700 !important;
+  font-size: 24px !important;
+}
+
+/* Dashboard Card Footer/More Info */
+.info-box .progress,
+.small-box .small-box-footer {
+  background-color: #f9fafb !important;
+  color: #6b7280 !important;
+  border-top: 1px solid #e5e7eb !important;
+  padding: 10px 20px !important;
+  border-radius: 0 0 8px 8px !important;
+}
+
+.small-box .small-box-footer:hover {
+  background-color: #f3f4f6 !important;
+  color: #374151 !important;
+}
+
+/* Dashboard Grid Layout */
+.row .col-lg-3,
+.row .col-md-6,
+.row .col-sm-6 {
+  padding: 0 10px !important;
+}
+
+/* Dashboard Section Headers */
+.content-header h1,
+.dashboard-section h2,
+.dashboard-section h3 {
+  color: #1f2937 !important;
+  font-weight: 600 !important;
+  margin-bottom: 20px !important;
+}
+
+/* Dashboard Action Buttons */
+.btn-dashboard,
+.dashboard-btn {
+  background-color: #2563eb !important;
+  border: 1px solid #2563eb !important;
+  color: white !important;
+  border-radius: 6px !important;
+  padding: 10px 16px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-dashboard:hover,
+.dashboard-btn:hover {
+  background-color: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2) !important;
+}
+
+/* Recent Actions Styling */
+.recent-actions,
+.timeline {
+  background-color: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important;
+  padding: 20px !important;
+}
+
+.recent-actions h3,
+.timeline h3 {
+  color: #374151 !important;
+  font-weight: 600 !important;
+  margin-bottom: 16px !important;
+  border-bottom: 2px solid #e5e7eb !important;
+  padding-bottom: 8px !important;
+}
+
+.recent-actions ul li,
+.timeline ul li {
+  color: #4b5563 !important;
+  padding: 8px 0 !important;
+  border-bottom: 1px solid #f3f4f6 !important;
+}
+
+.recent-actions ul li:last-child,
+.timeline ul li:last-child {
+  border-bottom: none !important;
+}
+
+.recent-actions ul li a,
+.timeline ul li a {
+  color: #2563eb !important;
+  text-decoration: none !important;
+  font-weight: 500 !important;
+}
+
+.recent-actions ul li a:hover,
+.timeline ul li a:hover {
+  color: #1d4ed8 !important;
+  text-decoration: underline !important;
+}

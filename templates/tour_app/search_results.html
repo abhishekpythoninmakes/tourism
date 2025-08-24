@@ -1,0 +1,38 @@
+{% if packages %}
+    {% for package in packages %}
+        <div class="p-4 hover:bg-white hover:bg-opacity-5 cursor-pointer border-b border-gray-700 last:border-b-0 transition-colors" 
+             onclick="window.location.href='{% url 'tour_app:package_detail' package.id %}'">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 rounded-lg flex-shrink-0 overflow-hidden">
+                    {% if package.image_1 %}
+                        <img src="{{ package.image_1.url }}" alt="{{ package.name }}" class="w-full h-full object-cover">
+                    {% elif package.image_2 %}
+                        <img src="{{ package.image_2.url }}" alt="{{ package.name }}" class="w-full h-full object-cover">
+                    {% elif package.image_3 %}
+                        <img src="{{ package.image_3.url }}" alt="{{ package.name }}" class="w-full h-full object-cover">
+                    {% else %}
+                        <div class="w-full h-full bg-gradient-to-r from-yellow-400 to-yellow-500 flex items-center justify-center">
+                            <span class="text-black font-bold text-sm">{{ package.name|slice:":2"|upper }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h4 class="text-white font-semibold truncate">{{ package.name }}</h4>
+                    <div class="flex items-center space-x-4 text-sm text-gray-400 mt-1">
+                        <span>{{ package.total_days }} Days</span>
+                        <span>{{ package.rating }} ⭐</span>
+                        <span class="text-yellow-400 font-semibold">₹{{ package.get_price_range }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+{% elif query %}
+    <div class="p-4 text-center text-gray-400">
+        No packages found for "{{ query }}"
+    </div>
+{% else %}
+    <div class="p-4 text-center text-gray-400">
+        Start typing to search packages...
+    </div>
+{% endif %}
